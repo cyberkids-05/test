@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family:
+        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@layer base {
+    :root {
+        /* Primary Colors - Bapresensi Theme */
+        --background: 210 20% 98%;
+        --foreground: 215 25% 27%;
+        
+        /* Dark Navy Blue - Main brand color */
+        --primary: 215 60% 25%;
+        --primary-foreground: 0 0% 100%;
+        --primary-dark: 215 65% 18%;
+        
+        /* Orange Accent - CTA and highlights */
+        --accent: 36 100% 50%;
+        --accent-foreground: 0 0% 100%;
+        --accent-light: 45 100% 65%;
+        
+        /* Card and surfaces */
+        --card: 0 0% 100%;
+        --card-foreground: 215 25% 27%;
+        
+        --popover: 0 0% 100%;
+        --popover-foreground: 215 25% 27%;
+        
+        /* Secondary colors */
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 215 25% 27%;
+        
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        
+        /* Status colors for attendance */
+        --status-present: 142 69% 58%;
+        --status-present-bg: 142 76% 95%;
+        --status-permit: 210 40% 65%;
+        --status-permit-bg: 210 50% 95%;
+        --status-sick: 38 92% 60%;
+        --status-sick-bg: 38 100% 95%;
+        --status-absent: 0 84% 60%;
+        --status-absent-bg: 0 100% 95%;
+        
+        /* Purple for avatar */
+        --avatar-purple: 271 76% 53%;
+        
+        /* Input and borders */
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 215 60% 25%;
+        
+        /* Chart colors */
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        
+        --radius: 0.75rem;
+        
+        /* Custom shadows */
+        --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.1);
+        --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    
+    .dark {
+        --background: 215 65% 10%;
+        --foreground: 0 0% 98%;
+        --card: 215 55% 15%;
+        --card-foreground: 0 0% 98%;
+        --popover: 215 55% 15%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 36 100% 50%;
+        --primary-foreground: 215 65% 10%;
+        --secondary: 215 50% 20%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 215 50% 20%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 36 100% 50%;
+        --accent-foreground: 215 65% 10%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 215 45% 25%;
+        --input: 215 45% 25%;
+        --ring: 36 100% 50%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .auth-gradient-bg {
+        background: linear-gradient(180deg, hsl(var(--primary-dark)) 0%, hsl(var(--primary)) 100%);
+    }
+    
+    .btn-primary-orange {
+        @apply bg-accent text-accent-foreground hover:brightness-105 active:brightness-95 transition-all duration-200;
+        background: linear-gradient(180deg, hsl(var(--accent-light)) 0%, hsl(var(--accent)) 100%);
+    }
+    
+    .input-field {
+        @apply bg-secondary/50 border-0 h-12 px-4 pl-12 rounded-xl text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-accent/30 transition-all duration-200;
+    }
+    
+    .card-auth {
+        @apply bg-card rounded-t-3xl shadow-lg;
+        box-shadow: var(--shadow-card);
+    }
+    
+    .status-card {
+        @apply rounded-xl p-3 flex flex-col items-center justify-center transition-transform duration-200 hover:scale-105;
+    }
+    
+    .bottom-nav-item {
+        @apply flex flex-col items-center justify-center gap-1 py-2 px-4 transition-colors duration-200;
+    }
+    
+    .bottom-nav-item.active {
+        @apply text-accent;
+    }
+    
+    .bottom-nav-item:not(.active) {
+        @apply text-muted-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}

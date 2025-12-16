@@ -1,0 +1,21 @@
+/* App specific styles */
+.App {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Ensure proper mobile viewport handling */
+.min-h-dvh {
+  min-height: 100dvh;
+}
+
+@supports not (min-height: 100dvh) {
+  .min-h-dvh {
+    min-height: 100vh;
+  }
+}
+
+/* Safe area for mobile devices */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
